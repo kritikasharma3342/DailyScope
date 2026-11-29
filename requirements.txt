@@ -1,0 +1,13 @@
+streamlit
+pandas
+numpy
+scikit-learn
+feedparser
+requests
+beautifulsoup4
+sqlalchemy
+python-dotenv
+joblib
+plotly
+bcrypt
+datasets
