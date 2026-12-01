@@ -26,7 +26,7 @@ from services.news.news_collector import (
 from services.recommendations.recommendation_service import (
     recommend_articles
 )
-
+from services.brandpulse.brandpulse_ui import render_brandpulse
 
 # ==========================================
 # DATABASE
@@ -869,42 +869,15 @@ else:
 
                         st.rerun()
 
-    # ======================================
+
+
+        # ======================================
     # BRANDPULSE
     # ======================================
 
     elif page == "BrandPulse":
 
-        st.subheader("🏢 BrandPulse")
-
-        st.write(
-            "Business reputation and customer intelligence."
-        )
-
-        brand = st.text_input(
-            "Enter a brand or company name",
-            placeholder="Example: Samsung"
-        )
-
-        if st.button("Analyze Brand"):
-
-            if brand.strip():
-
-                st.session_state.selected_brand = brand.strip()
-
-                st.success(
-                    f"{brand.strip()} selected for analysis."
-                )
-
-            else:
-
-                st.warning("Please enter a brand name.")
-
-        st.info(
-            "Sentiment analysis, competitor monitoring, complaint "
-            "classification and NVIDIA Kumo predictions will be "
-            "implemented in the BrandPulse phase."
-        )
+        render_brandpulse(user_id)
 
     # ======================================
     # AI ASSISTANT

@@ -251,3 +251,43 @@ def collect_all_news():
         "total_classification_errors":
             total_classification_errors
     }
+
+
+# ==========================================
+# BRANDPULSE - TARGETED NEWS COLLECTION
+# ==========================================
+
+def collect_brand_news(brand_name):
+    """
+    Fetch Google News articles for one tracked brand.
+
+    The collected articles are inserted into the same
+    articles table used by the rest of DailyScope.
+    """
+
+    brand_name = str(brand_name or "").strip()
+
+    if not brand_name:
+        return {
+            "brand": "",
+            "collected": 0,
+            "duplicates": 0,
+            "classification_errors": 0,
+            "error": "Brand name cannot be empty."
+        }
+
+    # Quoted search phrase helps focus results on the brand name.
+    topic = f'"{brand_name}"'
+
+    result = fetch_feed(
+        feed_category="BrandPulse",
+        topic=topic
+    )
+
+    return {
+        "brand": brand_name,
+        "collected": result["collected"],
+        "duplicates": result["duplicates"],
+        "classification_errors": result["classification_errors"],
+        "error": result["error"]
+    }
