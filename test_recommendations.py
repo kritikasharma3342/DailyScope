@@ -9,18 +9,9 @@ from database.db import (
 from services.recommendations.recommendation_service import (
     recommend_articles
 )
-
-
-# Initialize database
 initialize_database()
-
-
-# Get existing articles
 articles = get_articles(limit=10000)
 
-
-# Get the first existing user for testing
-# This uses your current database account.
 from database.db import get_connection
 
 connection = get_connection()

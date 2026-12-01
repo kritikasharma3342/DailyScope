@@ -1,11 +1,6 @@
 
 import re
 
-
-# ==========================================
-# SENTIMENT WORD LISTS
-# ==========================================
-
 POSITIVE_WORDS = {
     "good", "great", "excellent", "amazing", "best",
     "positive", "success", "successful", "improve",
@@ -37,11 +32,6 @@ NEGATIVE_WORDS = {
     "outage", "breach", "leak", "leaked",
     "unhappy", "unacceptable", "misleading"
 }
-
-
-# ==========================================
-# COMPLAINT KEYWORDS
-# ==========================================
 
 COMPLAINT_ASPECTS = {
     "Product Quality": {
@@ -75,11 +65,6 @@ COMPLAINT_ASPECTS = {
     }
 }
 
-
-# ==========================================
-# TEXT PREPROCESSING
-# ==========================================
-
 def clean_text(text):
 
     if not text:
@@ -106,11 +91,6 @@ def clean_text(text):
     )
 
     return text.strip()
-
-
-# ==========================================
-# SENTIMENT ANALYSIS
-# ==========================================
 
 def analyze_sentiment(text):
 
@@ -162,10 +142,6 @@ def analyze_sentiment(text):
     }
 
 
-# ==========================================
-# COMPLAINT ASPECT EXTRACTION
-# ==========================================
-
 def extract_complaint_aspects(text):
 
     cleaned = clean_text(text)
@@ -181,11 +157,6 @@ def extract_complaint_aspects(text):
             detected_aspects.append(aspect)
 
     return detected_aspects
-
-
-# ==========================================
-# COMPLETE ARTICLE ANALYSIS
-# ==========================================
 
 def analyze_brand_mention(title, description=""):
 

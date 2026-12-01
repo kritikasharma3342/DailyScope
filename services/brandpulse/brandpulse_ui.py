@@ -20,11 +20,6 @@ from services.brandpulse.sentiment_service import (
     analyze_brand_mention
 )
 
-
-# ==========================================
-# COMMON HELPERS
-# ==========================================
-
 def article_mentions_brand(article, brand_name):
 
     title = str(article.get("title") or "")
@@ -112,11 +107,6 @@ def get_sentiment_metrics(df):
         )
     }
 
-
-# ==========================================
-# BRAND MANAGEMENT
-# ==========================================
-
 def render_brand_management(user_id):
 
     st.subheader("📌 Track Your Brands")
@@ -175,7 +165,7 @@ def render_brand_management(user_id):
                 with col1:
 
                     st.write(
-                        f"🏢 **{brand['brand_name']}**"
+                        f" **{brand['brand_name']}**"
                     )
 
                     competitor_count = sum(
@@ -209,14 +199,9 @@ def render_brand_management(user_id):
 
     return brands
 
-
-# ==========================================
-# COMPETITOR MANAGEMENT
-# ==========================================
-
 def render_competitor_management(user_id, brands):
 
-    st.subheader("⚔️ Competitor Tracking")
+    st.subheader(" Competitor Tracking")
 
     primary_brands = [
         brand for brand in brands
@@ -316,11 +301,6 @@ def render_competitor_management(user_id, brands):
 
                         st.rerun()
 
-
-# ==========================================
-# BRAND NEWS SCANNING
-# ==========================================
-
 def scan_tracked_brands(brands):
 
     articles = get_articles(limit=10000)
@@ -364,7 +344,7 @@ def scan_tracked_brands(brands):
 
 def render_news_monitoring(brands):
 
-    st.subheader("🔎 Brand News Monitoring")
+    st.subheader("Brand News Monitoring")
 
     st.write(
         "Fetch company-specific news from Google News, "
@@ -378,7 +358,7 @@ def render_news_monitoring(brands):
         return
 
     if st.button(
-        "🌐 Fetch Brand News & Analyze",
+        "Fetch Brand News & Analyze",
         width="stretch"
     ):
 
@@ -467,7 +447,7 @@ def render_news_monitoring(brands):
             )
 
     if st.button(
-        "🔄 Scan Existing Articles",
+        "Scan Existing Articles",
         width="stretch"
     ):
 
@@ -484,14 +464,9 @@ def render_news_monitoring(brands):
             f"{result['saved']} were new."
         )
 
-
-# ==========================================
-# BRAND SENTIMENT ANALYTICS
-# ==========================================
-
 def render_brand_sentiment_analytics(brands):
 
-    st.subheader("📊 Brand Sentiment Analytics")
+    st.subheader("Brand Sentiment Analytics")
 
     if not brands:
 
@@ -606,10 +581,6 @@ def render_brand_sentiment_analytics(brands):
             width="stretch"
         )
 
-    # --------------------------------------
-    # SOURCE DISTRIBUTION
-    # --------------------------------------
-
     st.subheader("News Source Distribution")
 
     if "source" in df.columns:
@@ -644,10 +615,6 @@ def render_brand_sentiment_analytics(brands):
             fig,
             width="stretch"
         )
-
-    # --------------------------------------
-    # SENTIMENT TREND
-    # --------------------------------------
 
     st.subheader("Sentiment Over Time")
 
@@ -689,11 +656,7 @@ def render_brand_sentiment_analytics(brands):
             "Published dates are not available for these articles."
         )
 
-    # --------------------------------------
-    # POTENTIAL COMPLAINT TOPICS
-    # --------------------------------------
-
-    st.subheader("🚨 Potential Negative News Topics")
+    st.subheader("Potential Negative News Topics")
 
     negative_df = df[
         df["sentiment"] == "negative"
@@ -753,10 +716,6 @@ def render_brand_sentiment_analytics(brands):
             "Negative mentions exist, but no topic keywords matched."
         )
 
-    # --------------------------------------
-    # RECENT ARTICLES
-    # --------------------------------------
-
     st.subheader("Recent Brand News")
 
     recent_df = df.sort_values(
@@ -790,11 +749,6 @@ def render_brand_sentiment_analytics(brands):
                 st.markdown(
                     f"[Read original article ↗]({article['url']})"
                 )
-
-
-# ==========================================
-# BRAND COMPARISON
-# ==========================================
 
 def render_brand_comparison(brands):
 
@@ -909,10 +863,6 @@ def render_brand_comparison(brands):
             "have been collected."
         )
 
-    # --------------------------------------
-    # MENTION VOLUME
-    # --------------------------------------
-
     st.markdown("### News Coverage Comparison")
 
     fig = px.bar(
@@ -932,10 +882,6 @@ def render_brand_comparison(brands):
         fig,
         width="stretch"
     )
-
-    # --------------------------------------
-    # SENTIMENT PERCENTAGES
-    # --------------------------------------
 
     st.markdown("### Sentiment Share Comparison")
 
@@ -970,10 +916,6 @@ def render_brand_comparison(brands):
         width="stretch"
     )
 
-    # --------------------------------------
-    # AVERAGE POLARITY
-    # --------------------------------------
-
     st.markdown("### Average Sentiment Comparison")
 
     fig = px.bar(
@@ -996,11 +938,7 @@ def render_brand_comparison(brands):
         width="stretch"
     )
 
-    # --------------------------------------
-    # COVERAGE TREND
-    # --------------------------------------
-
-    st.markdown("### Competitive News Trend")
+    st.markdown("Competitive News Trend")
 
     trend_frames = []
 
@@ -1057,10 +995,6 @@ def render_brand_comparison(brands):
             "Not enough published-date information for a coverage trend."
         )
 
-    # --------------------------------------
-    # RECENT COVERAGE SIDE BY SIDE
-    # --------------------------------------
-
     st.markdown("### Recent Coverage by Company")
 
     columns = st.columns(
@@ -1113,13 +1047,9 @@ def render_brand_comparison(brands):
                         )
 
 
-# ==========================================
-# MAIN BRANDPULSE PAGE
-# ==========================================
-
 def render_brandpulse(user_id):
 
-    st.subheader("🏢 BrandPulse")
+    st.subheader("BrandPulse")
 
     st.write(
         "Monitor company news, track competitors, "

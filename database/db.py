@@ -6,29 +6,15 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_PATH = BASE_DIR / "dailyscope.db"
 
-
-# ==========================================
-# DATABASE CONNECTION
-# ==========================================
-
 def get_connection():
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
 
-
-# ==========================================
-# DATABASE INITIALIZATION
-# ==========================================
-
 def initialize_database():
     connection = get_connection()
     cursor = connection.cursor()
-
-    # --------------------------------------
-    # USERS
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS users (
@@ -39,10 +25,6 @@ def initialize_database():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
-
-    # --------------------------------------
-    # USER PREFERENCES
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS user_preferences (
@@ -55,10 +37,6 @@ def initialize_database():
                 ON DELETE CASCADE
         )
     """)
-
-    # --------------------------------------
-    # SAVED ARTICLES
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS saved_articles (
@@ -73,10 +51,6 @@ def initialize_database():
                 ON DELETE CASCADE
         )
     """)
-
-    # --------------------------------------
-    # NEWS ARTICLES
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS articles (
@@ -100,14 +74,6 @@ def initialize_database():
         CREATE INDEX IF NOT EXISTS idx_articles_published
         ON articles(published_at)
     """)
-
-    # ======================================
-    # BRANDPULSE TABLES
-    # ======================================
-
-    # --------------------------------------
-    # TRACKED BRANDS AND COMPETITORS
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS tracked_brands (
@@ -139,10 +105,6 @@ def initialize_database():
         CREATE INDEX IF NOT EXISTS idx_tracked_brands_user
         ON tracked_brands(user_id)
     """)
-
-    # --------------------------------------
-    # BRAND NEWS MENTIONS
-    # --------------------------------------
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS brand_mentions (
@@ -188,11 +150,6 @@ def initialize_database():
 
     connection.commit()
     connection.close()
-
-
-# ==========================================
-# USER AUTHENTICATION
-# ==========================================
 
 def create_user(username, email, password):
     username = username.strip()
@@ -262,11 +219,6 @@ def authenticate_user(email, password):
 
     return None
 
-
-# ==========================================
-# USER PREFERENCES
-# ==========================================
-
 def get_user_preferences(user_id):
     connection = get_connection()
     cursor = connection.cursor()
@@ -325,11 +277,6 @@ def save_user_preferences(
     connection.commit()
     connection.close()
 
-
-# ==========================================
-# SAVED ARTICLES
-# ==========================================
-
 def save_article(user_id, title, url, category=""):
     connection = get_connection()
     cursor = connection.cursor()
@@ -381,11 +328,6 @@ def delete_saved_article(user_id, article_id):
 
     connection.commit()
     connection.close()
-
-
-# ==========================================
-# NEWS COLLECTION
-# ==========================================
 
 def insert_article(
     title,
@@ -470,11 +412,6 @@ def get_article_count():
 
     connection.close()
     return count
-
-
-# ==========================================
-# BRANDPULSE - BRAND MANAGEMENT
-# ==========================================
 
 def add_tracked_brand(
     user_id,
@@ -601,11 +538,6 @@ def delete_tracked_brand(user_id, brand_id):
     connection.close()
 
     return deleted
-
-
-# ==========================================
-# BRANDPULSE - BRAND MENTIONS
-# ==========================================
 
 def save_brand_mention(
     brand_id,
